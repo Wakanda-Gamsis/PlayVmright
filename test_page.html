@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Page for Playwright Controller</title>
+    <style>
+        .interactive-container {
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+        .hidden-element {
+            display: none;
+        }
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <h1>Playwright Controller Test Page</h1>
+    <div class="interactive-container">
+        <button id="btn-click-me" onclick="this.innerText = 'Clicked!'">Click Me</button>
+        <a href="https://example.com" id="link-example">Example Link</a>
+        
+        <form id="test-form" onsubmit="event.preventDefault(); document.getElementById('form-result').innerText = 'Submitted: ' + document.getElementById('username').value;">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="user_field" placeholder="Enter username">
+            <button type="submit">Submit Form</button>
+        </form>
+        <p id="form-result"></p>
+    </div>
+
+    <div id="overlay-container" class="hidden-element">
+        <div id="overlay">
+            <div style="background: white; padding: 50px; margin: 100px; color: black;">
+                <p>Blocking Overlay</p>
+                <button id="overlay-dismiss" onclick="document.getElementById('overlay-container').className = 'hidden-element'">Dismiss Overlay</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log("Hello from test page console!");
+        console.warn("This is a warning!");
+        
+        // Function to trigger overlay after delay
+        function showOverlay() {
+            document.getElementById('overlay-container').className = '';
+        }
+    </script>
+</body>
+</html>
